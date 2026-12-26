@@ -75,3 +75,11 @@ node tools/preview.mjs
 - 尚未在真實 iPhone Safari / iPadOS / Android Chrome 實測加入主畫面圖示名稱、Touch 拖曳排序手感、`.ics` 系統行事曆匯入與鎖屏倒數提醒延遲。
 - 尚未於 GitHub Pages 線上實測 GoatCounter 請求與 PWA 更新流程（待 GH 發布員上線後補測）。
 - Beta 轉正式版前須：補齊剩餘 16 語系產品內文翻譯、通過 5 角色黑盒假人驗貨（Persona QA），再移除 `Beta` 標記並升版。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T17:25:05.949Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/leave-time（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/leave-time/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs leave-time --sync --queue` 投遞至 `webApps` 待合批收錄。
