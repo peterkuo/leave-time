@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Leave Time — backward departure planner. Set your target arrival time to instantly calculate your wake-up and leave-by schedule, export .ics calendar reminders, and run a live countdown offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leave Time — Backward Departure Planner">
+  <meta property="og:description" content="Set when you need to arrive, adjust prep stages, and instantly see when to wake up and walk out the door. 100% offline, zero upload.">
+  <title>Leave Time</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./planner.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div id="errorFallback" class="error-banner" role="alert" hidden>
+    <span data-text="errorBanner">Something went wrong while rendering.</span>
+    <button id="errorReset" type="button" data-text="errorResetBtn">Reset plan</button>
+  </div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <strong id="appTitle" data-text="appName">Leave Time</strong>
+        <span class="meta-text" dir="ltr">
+          <small id="version">v001 · Beta</small>
+          <small class="author-tag">by TaiOne</small>
+        </span>
+      </div>
+      <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"></circle>
+          <path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"></path>
+          <circle cx="12" cy="17.2" r=".6" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <section id="sharedBanner" class="shared-banner" hidden>
+      <div class="shared-copy">
+        <strong data-text="sharedTitle">Shared departure plan loaded</strong>
+        <p data-text="sharedHint">Previewing a link plan without changing your saved schedule.</p>
+      </div>
+      <div class="shared-actions">
+        <button id="sharedApply" type="button" class="btn-subtle" data-text="sharedApply">Save this plan</button>
+        <button id="sharedDismiss" type="button" class="btn-ghost" data-text="sharedDismiss">Keep mine</button>
+      </div>
+    </section>
+
+    <section id="countdownPanel" class="card countdown-card" hidden aria-live="polite">
+      <div class="cd-top">
+        <span class="cd-badge" id="cdPhase">At home</span>
+        <button id="cdModeBtn" type="button" class="btn-chip" data-text="cdModeSim">Run from step 1</button>
+      </div>
+      <div class="cd-stage-name" id="cdStageName">Wash &amp; dress</div>
+      <div class="cd-timer" id="cdTimer" dir="ltr">00:00</div>
+      <div class="cd-progress-track" aria-hidden="true">
+        <div class="cd-progress-fill" id="cdProgressFill"></div>
+      </div>
+      <p class="cd-next" id="cdNext">Next: Breakfast</p>
+      <div class="cd-controls">
+        <button id="cdPause" type="button" class="btn-secondary">Pause</button>
+        <button id="cdSkip" type="button" class="btn-subtle" data-text="cdSkip">Next stage</button>
+        <button id="cdSound" type="button" class="btn-subtle" aria-pressed="true">Sound on</button>
+        <button id="cdStop" type="button" class="btn-ghost" data-text="cdStop">Exit countdown</button>
+      </div>
+      <p class="cd-note" data-text="cdLockNote">Screen lock or background tabs may delay audio alerts. Export .ics for reliable system alarms.</p>
+    </section>
+
+    <div class="workspace" id="plannerWorkspace">
+      <section class="panel-summary" aria-label="Departure summary">
+        <div class="card hero-card">
+          <div class="arrival-row">
+            <label for="arrivalInput" class="field-label" data-text="arrivalLabel">Target arrival</label>
+            <div class="day-toggle" role="group" aria-label="Calendar day">
+              <button id="dayAuto" type="button" class="seg-btn active" data-day="auto" data-text="dayAuto">Auto</button>
+              <button id="dayToday" type="button" class="seg-btn" data-day="today" data-text="dayToday">Today</button>
+              <button id="dayTomorrow" type="button" class="seg-btn" data-day="tomorrow" data-text="dayTomorrow">Tomorrow</button>
+            </div>
+          </div>
+          <div class="arrival-input-wrap">
+            <input id="arrivalInput" type="time" value="09:00" step="60" dir="ltr">
+            <span class="ics-date-hint" id="icsDateHint">Calendar date</span>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout readout-primary">
+              <span class="readout-label" data-text="leaveByLabel">Leave home by</span>
+              <div class="readout-value-row">
+                <output id="leaveClock" dir="ltr">08:15</output>
+                <small id="leaveDayTag" class="day-tag" hidden></small>
+              </div>
+            </div>
+            <div class="readout readout-secondary">
+              <span class="readout-label" data-text="wakeUpLabel">Wake up by</span>
+              <div class="readout-value-row">
+                <output id="wakeClock" dir="ltr">07:25</output>
+                <small id="wakeDayTag" class="day-tag" hidden></small>
+              </div>
+            </div>
+          </div>
+
+          <p id="statusNote" class="status-note"></p>
+          <p id="totalNote" class="total-note"></p>
+
+          <div class="preset-block">
+            <span class="field-label" data-text="presetsLabel">Quick templates</span>
+            <div class="preset-row" id="presetRow">
+              <button id="presetWork" type="button" class="preset-btn active" data-preset="work" data-text="presetWork">Workday</button>
+              <button id="presetHsr" type="button" class="preset-btn" data-preset="hsr" data-text="presetHsr">High-speed rail</button>
+              <button id="presetFlight" type="button" class="preset-btn" data-preset="flight" data-text="presetFlight">Int. flight</button>
+              <button id="presetDate" type="button" class="preset-btn" data-preset="date" data-text="presetDate">Date night</button>
+            </div>
+          </div>
+
+          <div class="primary-actions">
+            <button id="exportIcs" type="button" class="btn-primary">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2.5"></rect>
+                <path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5 12 18l2.5-2.5"></path>
+              </svg>
+              <span data-text="exportIcs">Export .ics</span>
+            </button>
+            <button id="startCountdown" type="button" class="btn-secondary">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l2.5 2M9.5 2.5h5"></path>
+              </svg>
+              <span data-text="startCountdown">Live countdown</span>
+            </button>
+          </div>
+
+          <div class="utility-actions">
+            <button id="sharePlan" type="button" class="btn-ghost">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M12 15V4M8 8l4-4 4 4M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"></path>
+              </svg>
+              <span data-text="sharePlan">Share plan</span>
+            </button>
+            <button id="resetPlan" type="button" class="btn-ghost btn-reset">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7M4 4v4.7h4.7"></path>
+              </svg>
+              <span data-text="resetPlan">Reset</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-timeline card" aria-label="Preparation timeline">
+        <div class="timeline-head">
+          <div>
+            <h2 class="section-title" data-text="timelineTitle">Timeline</h2>
+            <p class="section-hint" data-text="timelineHint">Drag handles, use arrows, or slide minutes</p>
+          </div>
+          <span class="total-chip" id="totalChip" dir="ltr">95 min</span>
+        </div>
+
+        <ol id="timelineList" class="timeline-list"></ol>
+
+        <button id="addStage" type="button" class="add-stage-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span data-text="addStage">Add stage</span>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" type="submit" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <section class="help-guide">
+      <h3 data-text="helpIntroTitle">How it works</h3>
+      <p><strong data-text="helpStep1Lead">Set target arrival:</strong> <span data-text="helpStep1Body"></span></p>
+      <p><strong data-text="helpStep2Lead">Adjust stages:</strong> <span data-text="helpStep2Body"></span></p>
+      <p><strong data-text="helpStep3Lead">Calendar &amp; countdown:</strong> <span data-text="helpStep3Body"></span></p>
+      <p><strong data-text="helpStep4Lead">Privacy &amp; offline:</strong> <span data-text="helpStep4Body"></span></p>
+      <p class="shortcut-note" data-text="shortcutHint"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="leave-time.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=leave-time&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">More apps by TaiOne</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
