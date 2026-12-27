@@ -1022,6 +1022,7 @@ footer {
   pointer-events: none;
   transition: opacity 0.18s ease;
 }
+#toast:not(:popover-open):not(.show) { display: none; }
 
 #toast:popover-open,
 #toast.show {
@@ -1267,7 +1268,7 @@ SOFTWARE.</pre></details>
     <button id="toastUndo" type="button" hidden data-text="undo">Undo</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
