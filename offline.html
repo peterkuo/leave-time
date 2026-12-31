@@ -1238,6 +1238,7 @@ footer {
     <p data-text="fixedVersion"></p>
 
     <footer>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p data-text="author"></p>
       <div class="footer-links">
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=leave-time&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
@@ -1272,7 +1273,7 @@ SOFTWARE.</pre></details>
     <button id="toastUndo" type="button" hidden data-text="undo">Undo</button>
   </div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1413,7 +1414,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1548,7 +1550,8 @@ const messages = {
     "helpStep4Body": "所有設定與行程僅儲存在你的瀏覽器本機，零帳號、零上傳。分享連結只將行程參數放在 # 片段後，不送出至伺服器。",
     "shortcutHint": "快捷鍵：? 開啟說明、Esc 關閉視窗、Ctrl+S / ⌘S 下載離線版 HTML。",
     "errorBanner": "畫面發生未預期的錯誤，你可以還原預設行程。",
-    "errorResetBtn": "還原預設行程"
+    "errorResetBtn": "還原預設行程",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1683,7 +1686,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -1818,7 +1822,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -1953,7 +1958,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -2088,7 +2094,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -2223,7 +2230,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -2358,7 +2366,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -2493,7 +2502,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -2628,7 +2638,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -2763,7 +2774,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -2898,7 +2910,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -3033,7 +3046,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -3168,7 +3182,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -3303,7 +3318,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3438,7 +3454,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3573,7 +3590,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -3708,7 +3726,8 @@ const messages = {
     "helpStep4Body": "Everything stays privately in this browser on your device with zero accounts or uploads. Shared links place non-sensitive schedule details after # only.",
     "shortcutHint": "Shortcuts: ? opens help, Esc closes dialog, Ctrl+S / ⌘S saves offline HTML.",
     "errorBanner": "Something went wrong while rendering. You can restore the default schedule.",
-    "errorResetBtn": "Reset plan"
+    "errorResetBtn": "Reset plan",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
@@ -5221,6 +5240,20 @@ populateLanguages();
 inspectIncomingHash();
 translateStatic();
 render();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
+})();
 </script>
 </body>
 </html>
